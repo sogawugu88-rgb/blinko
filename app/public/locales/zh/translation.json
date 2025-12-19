@@ -13,6 +13,8 @@
   "delete": "删除",
   "edit": "编辑",
   "hello": "你好",
+  "hello-world": "你好世界",
+  "hello-world-description": "此页面会从服务器获取当前用户信息。",
   "multiple-select": "多选",
   "recovery": "恢复",
   "items": "项目",
