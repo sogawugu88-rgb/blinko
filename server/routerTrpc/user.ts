@@ -108,6 +108,39 @@ export const userRouter = router({
       })
       return accounts
     }),
+  me: authProcedure
+    .meta({
+      openapi: {
+        method: 'GET',
+        path: '/v1/user/me',
+        summary: 'Get current user profile',
+        description: 'Get current user profile, need login',
+        tags: ['User']
+      }
+    })
+    .input(z.void())
+    .output(z.object({
+      id: z.number(),
+      name: z.string(),
+      nickname: z.string(),
+      role: z.string(),
+      image: z.string().nullable(),
+      loginType: z.string()
+    }))
+    .query(async ({ ctx }) => {
+      const user = await prisma.accounts.findFirst({ where: { id: Number(ctx.id) } })
+      if (!user) {
+        throw new TRPCError({ code: 'NOT_FOUND', message: 'User not found' })
+      }
+      return {
+        id: user.id,
+        name: user.name ?? '',
+        nickname: user.nickname ?? '',
+        role: user.role ?? '',
+        image: user.image ?? null,
+        loginType: user.loginType ?? ''
+      }
+    }),
   linkAccount: authProcedure
     .meta({
       openapi: {

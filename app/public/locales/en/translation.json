@@ -1,5 +1,7 @@
 {
   "hello": "hello",
+  "hello-world": "Hello World",
+  "hello-world-description": "This page fetches the current user profile from the server.",
   "blinko": "Blinko",
   "notes": "Notes",
   "resources": "Resources",

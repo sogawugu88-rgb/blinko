@@ -37,6 +37,12 @@ export class BaseStore implements Store {
       icon: 'hugeicons:analytics-01',
     },
     {
+      title: 'hello-world',
+      href: '/hello-world',
+      hiddenMobile: true,
+      icon: 'mdi:hand-wave-outline',
+    },
+    {
       title: 'resources',
       href: '/resources',
       icon: 'solar:database-linear',
@@ -159,10 +165,12 @@ export class BaseStore implements Store {
         this.currentTitle = 'todo';
       } else if (searchParams.get('path') == 'archived') {
         this.currentTitle = 'archived';
-      } else if (location.pathname == '/resources') {
-        this.currentTitle = 'resources';
-      } else if (searchParams.get('path') == 'trash') {
-        this.currentTitle = 'trash';
+    } else if (location.pathname == '/resources') {
+      this.currentTitle = 'resources';
+    } else if (location.pathname == '/hello-world') {
+      this.currentTitle = 'hello-world';
+    } else if (searchParams.get('path') == 'trash') {
+      this.currentTitle = 'trash';
       } else if (location.pathname == '/plugin') {
         this.currentTitle = 'plugin';
       } else if (location.pathname == '/') {
